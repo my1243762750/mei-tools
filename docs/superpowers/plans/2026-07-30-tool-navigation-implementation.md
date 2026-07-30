@@ -790,7 +790,7 @@ git commit -m "feat: add Supabase magic-link authentication"
 - Produces: `favoriteTool(previousState, formData): Promise<ActionResult>`.
 - Consumes: Supabase `categories` and `tools` public SELECT policies.
 
-- [ ] **Step 1: Define catalog view models**
+- [x] **Step 1: Define catalog view models**
 
 ```ts
 export type CatalogTool = {
@@ -814,7 +814,7 @@ export type CategoryWithTools = {
 };
 ```
 
-- [ ] **Step 2: Implement the public catalog query**
+- [x] **Step 2: Implement the public catalog query**
 
 `getCatalog()` must query categories ordered by `sort_order`, nested tools ordered by `sort_order`, map snake_case database fields into the view models, and throw `CATALOG_LOAD_FAILED` when Supabase returns an error.
 
@@ -858,7 +858,7 @@ export async function getCatalog(): Promise<CategoryWithTools[]> {
 }
 ```
 
-- [ ] **Step 3: Implement deterministic search normalization**
+- [x] **Step 3: Implement deterministic search normalization**
 
 `src/lib/validation.ts`:
 
@@ -877,7 +877,7 @@ export function isHttpUrl(value: string) {
 }
 ```
 
-- [ ] **Step 4: Implement catalog favorite action**
+- [x] **Step 4: Implement catalog favorite action**
 
 `src/app/actions/favorites.ts`:
 
@@ -920,7 +920,7 @@ export async function favoriteTool(
 }
 ```
 
-- [ ] **Step 5: Build `ToolCard`**
+- [x] **Step 5: Build `ToolCard`**
 
 Each card must render:
 
@@ -946,7 +946,7 @@ const [favoriteState, favoriteAction, favoritePending] = useActionState(
 </form>
 ```
 
-- [ ] **Step 6: Build `CatalogExplorer`**
+- [x] **Step 6: Build `CatalogExplorer`**
 
 The client component accepts:
 
@@ -965,7 +965,7 @@ It must support:
 - a no-results state;
 - visible result count.
 
-- [ ] **Step 7: Render the catalog from `src/app/page.tsx`**
+- [x] **Step 7: Render the catalog from `src/app/page.tsx`**
 
 The Server Component must call `getCatalog()`, call `getClaims()` only to determine whether to show favorite controls, and render the catalog without requiring login.
 
