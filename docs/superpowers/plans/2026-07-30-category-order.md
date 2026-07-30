@@ -25,11 +25,11 @@
 - Consumes: existing `public.categories(slug, sort_order)`.
 - Produces: the approved ten-category display order.
 
-- [ ] **Step 1: Verify the current order**
+- [x] **Step 1: Verify the current order**
 
 Expected: `image` is first and `ai-chat` is last.
 
-- [ ] **Step 2: Create the migration**
+- [x] **Step 2: Create the migration**
 
 ```sql
 update public.categories as categories
@@ -50,7 +50,7 @@ from (
 where categories.slug = ordering.slug;
 ```
 
-- [ ] **Step 3: Dry-run and apply**
+- [x] **Step 3: Dry-run and apply**
 
 ```bash
 npx supabase db push --dry-run
@@ -59,7 +59,7 @@ npx supabase db push
 
 Expected: only `202607300004_reorder_categories.sql` is applied.
 
-- [ ] **Step 4: Verify**
+- [x] **Step 4: Verify**
 
 Expected API and homepage order:
 
@@ -68,7 +68,7 @@ ai-chat, image, pdf-document, conversion, text, productivity,
 design, developer, deployment-hosting, network
 ```
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add supabase/migrations/202607300004_reorder_categories.sql \
