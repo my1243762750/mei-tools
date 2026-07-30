@@ -45,30 +45,30 @@ export function CatalogExplorer({
   );
 
   return (
-    <div>
-      <div className="sticky top-0 z-10 border-y border-slate-200 bg-slate-50/95 py-5 backdrop-blur">
-        <div className="mx-auto grid w-full max-w-7xl gap-4 px-6 lg:grid-cols-[1fr_auto]">
+    <div className="bg-[var(--mei-bg-surface)]">
+      <div className="sticky top-0 z-10 border-y border-[var(--mei-border-default)] bg-[var(--mei-bg-surface)] py-4">
+        <div className="mx-auto grid w-full max-w-7xl gap-3 px-6 lg:grid-cols-[1fr_auto]">
           <label className="sr-only" htmlFor="catalog-search">
             搜索工具
           </label>
           <input
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-slate-950 focus:ring-2 focus:ring-slate-200"
+            className="w-full rounded-xl border border-[var(--mei-border-strong)] bg-[var(--mei-bg-elevated)] px-4 py-2.5 text-[var(--mei-text-primary)] outline-none transition placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:ring-2 focus:ring-[var(--mei-primary-subtle)]"
             id="catalog-search"
             onChange={(event) => setQuery(event.target.value)}
             placeholder="搜索名称、功能或标签"
             type="search"
             value={query}
           />
-          <p className="self-center text-sm text-slate-500">
+          <p className="self-center text-sm text-[var(--mei-text-tertiary)]">
             找到 {resultCount} 个工具
           </p>
         </div>
-        <div className="mx-auto mt-4 flex w-full max-w-7xl gap-2 overflow-x-auto px-6 pb-1">
+        <div className="mx-auto mt-3 flex w-full max-w-7xl gap-2 overflow-x-auto px-6 pb-1">
           <button
             className={`whitespace-nowrap rounded-full px-4 py-2 text-sm ${
               activeCategory === "all"
-                ? "bg-slate-950 text-white"
-                : "bg-white text-slate-600 hover:text-slate-950"
+                ? "bg-[var(--mei-primary)] text-[var(--mei-text-inverse)]"
+                : "bg-[var(--mei-bg-elevated)] text-[var(--mei-text-secondary)] hover:text-[var(--mei-primary)]"
             }`}
             onClick={() => setActiveCategory("all")}
             type="button"
@@ -79,8 +79,8 @@ export function CatalogExplorer({
             <button
               className={`whitespace-nowrap rounded-full px-4 py-2 text-sm ${
                 activeCategory === category.slug
-                  ? "bg-slate-950 text-white"
-                  : "bg-white text-slate-600 hover:text-slate-950"
+                  ? "bg-[var(--mei-primary)] text-[var(--mei-text-inverse)]"
+                  : "bg-[var(--mei-bg-elevated)] text-[var(--mei-text-secondary)] hover:text-[var(--mei-primary)]"
               }`}
               key={category.id}
               onClick={() => setActiveCategory(category.slug)}
@@ -92,18 +92,18 @@ export function CatalogExplorer({
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-7xl space-y-12 px-6 py-10">
+      <div className="mx-auto w-full max-w-7xl space-y-10 px-6 py-8">
         {visibleCategories.map((category) => (
           <section key={category.id}>
-            <div className="mb-5">
-              <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
+            <div className="mb-4">
+              <h2 className="text-2xl font-semibold tracking-tight text-[var(--mei-text-primary)]">
                 {category.name}
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-[var(--mei-text-secondary)]">
                 {category.description}
               </p>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {category.tools.map((tool) => (
                 <ToolCard
                   authenticated={authenticated}
@@ -116,7 +116,7 @@ export function CatalogExplorer({
         ))}
 
         {resultCount === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-16 text-center text-slate-500">
+          <div className="rounded-xl border border-dashed border-[var(--mei-border-strong)] bg-[var(--mei-bg-elevated)] py-12 text-center text-[var(--mei-text-secondary)]">
             没有找到匹配的工具。
           </div>
         )}

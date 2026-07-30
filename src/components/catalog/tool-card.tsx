@@ -30,24 +30,24 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
   );
 
   return (
-    <article className="flex min-h-64 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <article className="flex flex-col rounded-xl border border-[var(--mei-border-default)] bg-[var(--mei-bg-elevated)] p-4 shadow-[var(--mei-shadow-sm)] transition hover:-translate-y-0.5 hover:shadow-[var(--mei-shadow-md)]">
       <div className="flex items-start gap-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-lg font-semibold text-white">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--mei-primary)] text-lg font-semibold text-[var(--mei-text-inverse)]">
           {tool.name.slice(0, 1).toUpperCase()}
         </div>
         <div className="min-w-0">
-          <h3 className="truncate text-lg font-semibold text-slate-950">
+          <h3 className="truncate text-lg font-semibold text-[var(--mei-text-primary)]">
             {tool.name}
           </h3>
           <div className="mt-2 flex flex-wrap gap-2">
-            <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs text-emerald-700">
+            <span className="rounded-full bg-[var(--mei-success-subtle)] px-2.5 py-1 text-xs text-[var(--mei-success-text)]">
               {pricingLabels[tool.pricingType]}
             </span>
-            <span className="rounded-full bg-sky-50 px-2.5 py-1 text-xs text-sky-700">
+            <span className="rounded-full bg-[var(--mei-info-subtle)] px-2.5 py-1 text-xs text-[var(--mei-info-text)]">
               {processingLabels[tool.processingType]}
             </span>
             {tool.requiresLogin && (
-              <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs text-amber-700">
+              <span className="rounded-full bg-[var(--mei-warning-subtle)] px-2.5 py-1 text-xs text-[var(--mei-warning-text)]">
                 需要登录
               </span>
             )}
@@ -55,13 +55,13 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
         </div>
       </div>
 
-      <p className="mt-4 flex-1 text-sm leading-6 text-slate-600">
+      <p className="mt-3 flex-1 text-sm leading-6 text-[var(--mei-text-secondary)]">
         {tool.description}
       </p>
 
-      <div className="mt-5 flex items-center gap-3">
+      <div className="mt-4 flex items-center gap-3">
         <a
-          className="flex-1 rounded-xl bg-slate-950 px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-slate-800"
+          className="flex-1 rounded-lg bg-[var(--mei-primary)] px-4 py-2.5 text-center text-sm font-medium text-[var(--mei-text-inverse)] transition-colors hover:bg-[var(--mei-primary-hover)]"
           href={tool.url}
           rel="noopener noreferrer"
           target="_blank"
@@ -72,7 +72,7 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
           <form action={favoriteAction}>
             <input name="toolId" type="hidden" value={tool.id} />
             <button
-              className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-950 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg border border-[var(--mei-border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--mei-text-secondary)] transition-colors hover:border-[var(--mei-primary)] hover:text-[var(--mei-primary)] disabled:cursor-not-allowed disabled:opacity-50"
               disabled={favoritePending || favoriteState.ok}
               type="submit"
             >
@@ -81,7 +81,7 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
           </form>
         ) : (
           <Link
-            className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-950 hover:text-slate-950"
+            className="rounded-lg border border-[var(--mei-border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--mei-text-secondary)] transition-colors hover:border-[var(--mei-primary)] hover:text-[var(--mei-primary)]"
             href="/login?next=/"
           >
             收藏
@@ -90,7 +90,7 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
       </div>
 
       {!favoriteState.ok && favoriteState.error && (
-        <p className="mt-3 text-xs text-red-700" role="alert">
+        <p className="mt-3 text-xs text-[var(--mei-error-text)]" role="alert">
           {favoriteState.error}
         </p>
       )}

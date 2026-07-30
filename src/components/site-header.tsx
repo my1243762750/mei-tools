@@ -8,20 +8,26 @@ export async function SiteHeader() {
   const authenticated = Boolean(data?.claims?.sub);
 
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-6">
-        <Link className="text-lg font-semibold text-slate-950" href="/">
+    <header className="border-b border-[var(--mei-border-default)] bg-[var(--mei-bg-page)]">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-6">
+        <Link
+          className="text-lg font-semibold text-[var(--mei-text-primary)]"
+          href="/"
+        >
           梅工具
         </Link>
         <nav className="flex items-center gap-5 text-sm">
           {authenticated ? (
             <>
-              <Link className="text-slate-600 hover:text-slate-950" href="/my">
+              <Link
+                className="text-[var(--mei-text-secondary)] transition-colors hover:text-[var(--mei-primary)]"
+                href="/my"
+              >
                 我的菜单
               </Link>
               <form action={signOut}>
                 <button
-                  className="text-slate-600 hover:text-slate-950"
+                  className="text-[var(--mei-text-secondary)] transition-colors hover:text-[var(--mei-primary)]"
                   type="submit"
                 >
                   退出
@@ -29,7 +35,10 @@ export async function SiteHeader() {
               </form>
             </>
           ) : (
-            <Link className="text-slate-600 hover:text-slate-950" href="/login">
+            <Link
+              className="text-[var(--mei-text-secondary)] transition-colors hover:text-[var(--mei-primary)]"
+              href="/login"
+            >
               登录
             </Link>
           )}

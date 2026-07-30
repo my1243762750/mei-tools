@@ -1,19 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fafc;
-  --foreground: #172033;
+  --mei-primary: #6c5ce7;
+  --mei-primary-hover: #5b4ed6;
+  --mei-primary-subtle: #ede9fe;
+  --mei-bg-page: #ffffff;
+  --mei-bg-surface: #f8f9fc;
+  --mei-bg-elevated: #ffffff;
+  --mei-text-primary: #1a1a2e;
+  --mei-text-secondary: #5e5f6b;
+  --mei-text-tertiary: #a1a3b0;
+  --mei-text-inverse: #ffffff;
+  --mei-border-default: #e4e5ef;
+  --mei-border-strong: #c9cbd6;
+  --mei-success-subtle: #d1fae5;
+  --mei-success-text: #065f46;
+  --mei-info-subtle: #dbeafe;
+  --mei-info-text: #1e40af;
+  --mei-warning-subtle: #fef3c7;
+  --mei-warning-text: #92400e;
+  --mei-error-text: #991b1b;
+  --mei-shadow-sm: 0 1px 2px rgba(26, 26, 46, 0.06);
+  --mei-shadow-md: 0 2px 6px -1px rgba(26, 26, 46, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: var(--mei-bg-page);
+  --color-foreground: var(--mei-text-primary);
   --font-sans: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--mei-bg-page);
+  color: var(--mei-text-primary);
   font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mei-primary: #8b5cf6;
+    --mei-primary-hover: #a78bfa;
+    --mei-primary-subtle: #2e2491;
+    --mei-bg-page: #0f0f1a;
+    --mei-bg-surface: #1a1a2e;
+    --mei-bg-elevated: #2a2b38;
+    --mei-text-primary: #f1f2f7;
+    --mei-text-secondary: #a1a3b0;
+    --mei-text-tertiary: #5e5f6b;
+    --mei-text-inverse: #1a1a2e;
+    --mei-border-default: #2a2b38;
+    --mei-border-strong: #434452;
+    --mei-success-subtle: rgba(16, 185, 129, 0.16);
+    --mei-success-text: #6ee7b7;
+    --mei-info-subtle: rgba(59, 130, 246, 0.16);
+    --mei-info-text: #93c5fd;
+    --mei-warning-subtle: rgba(245, 158, 11, 0.16);
+    --mei-warning-text: #fcd34d;
+    --mei-error-text: #fca5a5;
+    --mei-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --mei-shadow-md: 0 2px 6px -1px rgba(0, 0, 0, 0.35);
+  }
 }
