@@ -14,7 +14,7 @@
 npm run dev
 ```
 
-访问 `http://localhost:3000`。数据库使用云端 Supabase，本地无需安装 PostgreSQL 或 Supabase。
+访问 `http://localhost:3100`。数据库使用云端 Supabase，本地无需安装 PostgreSQL 或 Supabase。
 
 ## 首次配置
 
@@ -23,7 +23,7 @@ npm run dev
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_SITE_URL=http://localhost:3100
 ```
 
 ## 部署
