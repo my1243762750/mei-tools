@@ -192,7 +192,7 @@ git commit -m "chore: scaffold Next.js application"
 - Produces trigger: `public.handle_new_user()` creates the system category `未分类`.
 - Produces public read access for catalog tables and owner-only access for personal tables.
 
-- [ ] **Step 1: Initialize Supabase project metadata without starting Docker**
+- [x] **Step 1: Initialize Supabase project metadata without starting Docker**
 
 ```bash
 npx supabase init
@@ -200,7 +200,7 @@ npx supabase init
 
 Expected: `supabase/config.toml` exists; do not run `supabase start`.
 
-- [ ] **Step 2: Create the schema migration**
+- [x] **Step 2: Create the schema migration**
 
 `supabase/migrations/202607300001_initial_schema.sql` must contain:
 
@@ -407,7 +407,7 @@ revoke execute on function public.delete_user_category(uuid) from public;
 grant execute on function public.delete_user_category(uuid) to authenticated;
 ```
 
-- [ ] **Step 3: Create the catalog migration**
+- [x] **Step 3: Create the catalog migration**
 
 `supabase/migrations/202607300002_catalog.sql` must insert the eight categories and twenty tools from the approved design. Use one `values` CTE for categories and one `values` CTE for tools, then `on conflict` updates so the migration data remains deterministic.
 
@@ -554,7 +554,7 @@ git commit -m "feat: add Supabase schema and tool catalog"
 - Produces: authenticated navigation state in `SiteHeader`.
 - Produces: `requireUser(next?: string)` and shared `ActionResult`.
 
-- [ ] **Step 1: Create browser and server Supabase clients**
+- [x] **Step 1: Create browser and server Supabase clients**
 
 `src/lib/supabase/client.ts`:
 
@@ -603,7 +603,7 @@ export async function createClient() {
 }
 ```
 
-- [ ] **Step 2: Add the auth cookie proxy**
+- [x] **Step 2: Add the auth cookie proxy**
 
 `src/proxy.ts`:
 
@@ -655,7 +655,7 @@ export async function updateSession(request: NextRequest) {
 }
 ```
 
-- [ ] **Step 3: Implement the magic-link server action**
+- [x] **Step 3: Implement the magic-link server action**
 
 `src/app/login/actions.ts` must:
 
@@ -689,7 +689,7 @@ export async function requestMagicLink(formData: FormData) {
 }
 ```
 
-- [ ] **Step 4: Add the shared action result and authentication guard**
+- [x] **Step 4: Add the shared action result and authentication guard**
 
 `src/types/actions.ts`:
 
@@ -712,7 +712,7 @@ export async function requireUser(next = "/my") {
 }
 ```
 
-- [ ] **Step 5: Implement the PKCE callback**
+- [x] **Step 5: Implement the PKCE callback**
 
 `src/app/auth/callback/route.ts` must validate `next` as a same-site path beginning with `/`, exchange the `code` with `exchangeCodeForSession(code)`, and redirect to `/login?error=callback-failed` on failure.
 
@@ -739,7 +739,7 @@ export async function GET(request: NextRequest) {
 }
 ```
 
-- [ ] **Step 6: Build the login page and shared header**
+- [x] **Step 6: Build the login page and shared header**
 
 The login page must provide an email field, preserve `next`, display deterministic Chinese messages for `sent`, `invalid-email`, `send-failed`, and `callback-failed`, and never reveal whether an email already exists.
 
