@@ -523,7 +523,7 @@ select * from public.user_menu_items;
 
 Expected: each account sees only its own rows and exactly one system category named `未分类`.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add supabase src/types/database.ts
@@ -760,7 +760,7 @@ Manual checks:
 3. Refresh and confirm the session persists.
 4. Log out and confirm the public catalog remains accessible.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/lib/supabase src/proxy.ts src/app/auth src/app/login \
@@ -985,7 +985,7 @@ Manual checks:
 4. Third-party links open in a new tab.
 5. Visitors are sent to login when they try to save a tool.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add src/types/catalog.ts src/lib/catalog.ts src/lib/validation.ts \
@@ -1030,7 +1030,7 @@ export declare const moveCategory: MenuAction;
 export declare const moveMenuItem: MenuAction;
 ```
 
-- [ ] **Step 1: Define personal-menu view models**
+- [x] **Step 1: Define personal-menu view models**
 
 ```ts
 export type PersonalMenuItem = {
@@ -1052,7 +1052,7 @@ export type PersonalCategory = {
 };
 ```
 
-- [ ] **Step 2: Implement `getPersonalMenu`**
+- [x] **Step 2: Implement `getPersonalMenu`**
 
 Query `user_categories` filtered by `user_id`, ordered by `sort_order`, and include `user_menu_items` with the referenced `tools`. Map catalog-backed and custom rows into one `PersonalMenuItem` shape. Throw `MENU_LOAD_FAILED` on query errors.
 
@@ -1098,11 +1098,11 @@ export async function getPersonalMenu(
 }
 ```
 
-- [ ] **Step 3: Use the shared authentication guard**
+- [x] **Step 3: Use the shared authentication guard**
 
 Import `requireUser` from `@/lib/auth` and `ActionResult` from `@/types/actions`. Every mutation must call `requireUser("/my")` and `revalidatePath("/my")`.
 
-- [ ] **Step 4: Implement category mutations**
+- [x] **Step 4: Implement category mutations**
 
 - `createCategory`: trim the name, require 1–50 characters, insert with `sort_order = current maximum + 10`.
 - `renameCategory`: reject system categories and enforce the same name limit.
@@ -1111,7 +1111,7 @@ Import `requireUser` from `@/lib/auth` and `ActionResult` from `@/types/actions`
 
 Database unique violations must return `分类名称已存在`; all other failures return `操作失败，请重试`.
 
-- [ ] **Step 5: Implement item mutations**
+- [x] **Step 5: Implement item mutations**
 
 - `createCustomItem`: require name 1–80, description at most 200, and an `http` or `https` URL at most 2048.
 - `createCustomItem`: when an icon URL is provided, require `http` or `https` and at most 2048 characters.
@@ -1119,7 +1119,7 @@ Database unique violations must return `分类名称已存在`; all other failur
 - `deleteMenuItem`: delete by `id` and `user_id`.
 - `moveMenuItem`: swap adjacent `sort_order` values within the same category.
 
-- [ ] **Step 6: Protect and render `/my`**
+- [x] **Step 6: Protect and render `/my`**
 
 `src/app/my/page.tsx` must call `getClaims()`, redirect visitors to `/login?next=/my`, then load the current user's categories. `loading.tsx` must display `正在加载个人菜单…`.
 
@@ -1133,7 +1133,7 @@ Use temporary HTML forms in `/my` to call each action once, then verify in Supab
 4. Deleting the category moves its tool to `未分类`.
 5. A second user cannot see or mutate the first user's rows.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add src/types/menu.ts src/lib/menu.ts src/app/my
@@ -1153,7 +1153,7 @@ git commit -m "feat: add personal menu data operations"
 - Consumes: `PersonalCategory[]` and all Task 5 server actions.
 - Produces: searchable personal menu with create, edit, delete, and ordering controls.
 
-- [ ] **Step 1: Build category controls**
+- [x] **Step 1: Build category controls**
 
 `MenuEditor` must:
 
@@ -1222,7 +1222,7 @@ export function MenuEditor({ initialCategories }: Props) {
 
 Add the category controls to each rendered section using the server actions defined in Task 5.
 
-- [ ] **Step 2: Build custom tool forms**
+- [x] **Step 2: Build custom tool forms**
 
 The add/edit form must expose:
 
@@ -1236,7 +1236,7 @@ The add/edit form must expose:
 
 It must preserve entered values when a server action returns a validation error and show the returned Chinese error beside the form.
 
-- [ ] **Step 3: Build personal search and tool controls**
+- [x] **Step 3: Build personal search and tool controls**
 
 Search must match personal tool name and description. Each tool must provide:
 
@@ -1245,7 +1245,7 @@ Search must match personal tool name and description. Each tool must provide:
 - delete with confirmation;
 - accessible `上移` and `下移` buttons.
 
-- [ ] **Step 4: Add responsive and keyboard-visible styling**
+- [x] **Step 4: Add responsive and keyboard-visible styling**
 
 Use Tailwind classes and minimal `globals.css` variables. Verify:
 
@@ -1271,7 +1271,7 @@ Manual checks:
 4. Refresh and confirm persistence.
 5. Log into another browser profile and confirm cross-device synchronization.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/components/menu src/app/my src/app/globals.css
@@ -1294,7 +1294,7 @@ git commit -m "feat: add personal menu editor"
 - Produces: retryable error UI, `/robots.txt`, `/sitemap.xml`, canonical site metadata, and legal disclaimer.
 - Consumes: `NEXT_PUBLIC_SITE_URL`.
 
-- [ ] **Step 1: Add recoverable error UI**
+- [x] **Step 1: Add recoverable error UI**
 
 `error.tsx` must be a Client Component showing `加载失败，请重试` and a button calling `reset()`.
 
@@ -1311,7 +1311,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
 }
 ```
 
-- [ ] **Step 2: Add robots and sitemap routes**
+- [x] **Step 2: Add robots and sitemap routes**
 
 ```ts
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -1338,7 +1338,7 @@ export function buildSitemap(): MetadataRoute.Sitemap {
 
 Export `buildRobots` as the default from `robots.ts` and `buildSitemap` as the default from `sitemap.ts`; keep each file focused on one route.
 
-- [ ] **Step 3: Finalize root metadata**
+- [x] **Step 3: Finalize root metadata**
 
 The root layout must set:
 
@@ -1349,7 +1349,7 @@ The root layout must set:
 - Chinese document language;
 - responsive viewport.
 
-- [ ] **Step 4: Add the footer disclaimer**
+- [x] **Step 4: Add the footer disclaimer**
 
 Render:
 
@@ -1374,7 +1374,7 @@ Manual checks:
 3. Temporarily use an invalid development Supabase URL and confirm the retry UI.
 4. Restore the correct environment variables before committing.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add src/app/error.tsx src/app/robots.ts src/app/sitemap.ts \
@@ -1534,8 +1534,8 @@ If no files changed, do not create an empty commit.
 
 ## Execution Status
 
-- Current phase: Implementation in progress.
-- Completed tasks: 1 / 9.
-- Current task: Task 2 — Create the Supabase Schema, Security Policies, and Catalog.
+- Current phase: Application code complete through Task 7; cloud setup and end-to-end verification pending.
+- Completed tasks: 1 / 9 fully verified; Tasks 2–7 implemented with cloud-dependent checks pending.
+- Current task: Task 8 — Configure Development and Production Supabase Projects.
 - Production URL: Not deployed.
 - Last updated: 2026-07-30.
