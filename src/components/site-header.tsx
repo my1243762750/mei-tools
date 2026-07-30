@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "@/app/login/actions";
@@ -11,9 +12,16 @@ export async function SiteHeader() {
     <header className="border-b border-[var(--mei-border-default)] bg-[var(--mei-bg-page)]">
       <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-6">
         <Link
-          className="text-lg font-semibold text-[var(--mei-text-primary)]"
+          className="flex items-center gap-2 text-lg font-semibold text-[var(--mei-text-primary)]"
           href="/"
         >
+          <Image
+            alt=""
+            aria-hidden="true"
+            height={28}
+            src="/brand/mei-tools-mark.svg"
+            width={28}
+          />
           梅工具
         </Link>
         <nav className="flex items-center gap-5 text-sm">
