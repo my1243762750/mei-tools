@@ -91,7 +91,7 @@
 - Produces: npm scripts `dev`, `build`, `start`, `lint`, and `typecheck`.
 - Produces: environment variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `NEXT_PUBLIC_SITE_URL`.
 
-- [ ] **Step 1: Generate a clean Next.js scaffold without touching the existing Git history**
+- [x] **Step 1: Generate a clean Next.js scaffold without touching the existing Git history**
 
 ```bash
 SCAFFOLD_DIR=$(mktemp -d /private/tmp/mei-tools-next.XXXXXX)
@@ -108,14 +108,14 @@ cp -R "$SCAFFOLD_DIR/public" .
 
 Expected: the existing `docs/` directory and Git history remain unchanged.
 
-- [ ] **Step 2: Install Supabase dependencies**
+- [x] **Step 2: Install Supabase dependencies**
 
 ```bash
 npm install @supabase/supabase-js @supabase/ssr
 npm install --save-dev supabase
 ```
 
-- [ ] **Step 3: Add a type-check script to `package.json`**
+- [x] **Step 3: Add a type-check script to `package.json`**
 
 ```json
 {
@@ -129,7 +129,7 @@ npm install --save-dev supabase
 }
 ```
 
-- [ ] **Step 4: Create `.env.example`**
+- [x] **Step 4: Create `.env.example`**
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=https://project-ref.supabase.co
@@ -137,7 +137,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=replace-with-publishable-key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
 
-- [ ] **Step 5: Ensure `.gitignore` excludes local secrets**
+- [x] **Step 5: Ensure `.gitignore` excludes local secrets**
 
 ```gitignore
 .env
@@ -146,7 +146,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 !.env.example
 ```
 
-- [ ] **Step 6: Replace scaffold content with the minimum Chinese application shell**
+- [x] **Step 6: Replace scaffold content with the minimum Chinese application shell**
 
 `src/app/layout.tsx` must export metadata with title `梅工具` and description `常用在线工具导航与个人工具菜单`.
 
@@ -158,7 +158,7 @@ export default function HomePage() {
 }
 ```
 
-- [ ] **Step 7: Verify the scaffold**
+- [x] **Step 7: Verify the scaffold**
 
 ```bash
 npm run lint
@@ -168,7 +168,7 @@ npm run build
 
 Expected: all three commands exit with code 0.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 git add .gitignore .env.example package.json package-lock.json tsconfig.json \
@@ -1534,8 +1534,8 @@ If no files changed, do not create an empty commit.
 
 ## Execution Status
 
-- Current phase: Plan created; implementation not started.
-- Completed tasks: 0 / 9.
-- Current task: Task 1 — Scaffold the Next.js Application.
+- Current phase: Implementation in progress.
+- Completed tasks: 1 / 9.
+- Current task: Task 2 — Create the Supabase Schema, Security Policies, and Catalog.
 - Production URL: Not deployed.
 - Last updated: 2026-07-30.
