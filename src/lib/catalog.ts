@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
-import type { CategoryWithTools } from "@/types/catalog";
+import type { CatalogTool, CategoryWithTools } from "@/types/catalog";
 
 export async function getCatalog(): Promise<CategoryWithTools[]> {
   const supabase = await createClient();
@@ -43,9 +43,9 @@ export async function getCatalog(): Promise<CategoryWithTools[]> {
       description: tool.description,
       iconUrl: tool.icon_url,
       tags: tool.tags,
-      pricingType: tool.pricing_type,
+      pricingType: tool.pricing_type as CatalogTool["pricingType"],
       requiresLogin: tool.requires_login,
-      processingType: tool.processing_type,
+      processingType: tool.processing_type as CatalogTool["processingType"],
     })),
   }));
 }
