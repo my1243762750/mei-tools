@@ -18,7 +18,7 @@ npm run dev
 
 ## 首次配置
 
-先执行 `npm install`，再创建 `.env.local`：
+先执行 `npm install`。首次运行 `npm run dev` 会自动创建 `.env.local`，然后填写：
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=
