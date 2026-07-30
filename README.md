@@ -11,14 +11,14 @@
 ## 本地启动
 
 ```bash
-npm install
-cp .env.example .env.local
 npm run dev
 ```
 
 访问 `http://localhost:3000`。数据库使用云端 Supabase，本地无需安装 PostgreSQL 或 Supabase。
 
-## 环境变量
+## 首次配置
+
+先执行 `npm install`，再创建 `.env.local`：
 
 ```dotenv
 NEXT_PUBLIC_SUPABASE_URL=
