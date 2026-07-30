@@ -27,13 +27,13 @@
 - Consumes: existing `categories` and `tools` tables and their URL uniqueness constraint.
 - Produces: categories `deployment-hosting` and `ai-chat`, plus fifteen catalog tools.
 
-- [ ] **Step 1: Verify the new entries are absent**
+- [x] **Step 1: Verify the new entries are absent**
 
 Query the linked project through its public API.
 
 Expected before migration: `8` categories and `20` tools.
 
-- [ ] **Step 2: Create the migration**
+- [x] **Step 2: Create the migration**
 
 The migration must upsert:
 
@@ -48,7 +48,7 @@ ChatGPT, Gemini, 豆包, DeepSeek, 文心一言, 通义千问
 
 Use category sort orders `90` and `100`. Use tool sort orders in increments of `10`. Set `processing_type` to `server`; use each official URL from the approved design. Upsert categories by `slug` and tools by `url`.
 
-- [ ] **Step 3: Validate the migration locally**
+- [x] **Step 3: Validate the migration locally**
 
 ```bash
 npx supabase db push --dry-run
@@ -56,7 +56,7 @@ npx supabase db push --dry-run
 
 Expected: only `202607300003_expand_catalog.sql` is listed.
 
-- [ ] **Step 4: Apply the migration**
+- [x] **Step 4: Apply the migration**
 
 ```bash
 npx supabase db push
@@ -64,7 +64,7 @@ npx supabase db push
 
 Expected: migration completes without SQL errors.
 
-- [ ] **Step 5: Verify the deployed catalog**
+- [x] **Step 5: Verify the deployed catalog**
 
 Verify through the public API and application:
 
@@ -76,7 +76,7 @@ Searchable names include Vercel, Supabase, ChatGPT, Gemini, 豆包, DeepSeek,
 文心一言, 通义千问.
 ```
 
-- [ ] **Step 6: Run code checks**
+- [x] **Step 6: Run code checks**
 
 ```bash
 npm run typecheck
@@ -86,7 +86,7 @@ npm run build
 
 Expected: all commands exit with code `0`.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add supabase/migrations/202607300003_expand_catalog.sql \
