@@ -5,6 +5,7 @@ export type PersonalMenuItem = {
   url: string;
   description: string;
   iconUrl: string | null;
+  isCustomized: boolean;
   sortOrder: number;
 };
 

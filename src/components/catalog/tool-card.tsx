@@ -76,7 +76,11 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
               disabled={favoritePending || favoriteState.ok}
               type="submit"
             >
-              {favoriteState.ok ? "已收藏" : favoritePending ? "收藏中" : "收藏"}
+              {favoriteState.ok
+                ? "已加入"
+                : favoritePending
+                  ? "加入中"
+                  : "加入菜单"}
             </button>
           </form>
         ) : (
@@ -84,7 +88,7 @@ export function ToolCard({ authenticated, tool }: ToolCardProps) {
             className="rounded-lg border border-[var(--mei-border-strong)] px-4 py-2.5 text-sm font-medium text-[var(--mei-text-secondary)] transition-colors hover:border-[var(--mei-primary)] hover:text-[var(--mei-primary)]"
             href="/login?next=/"
           >
-            收藏
+            加入菜单
           </Link>
         )}
       </div>

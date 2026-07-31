@@ -12,31 +12,6 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.5"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       categories: {
@@ -160,6 +135,10 @@ export type Database = {
           custom_name: string | null
           custom_url: string | null
           id: string
+          override_description: string | null
+          override_icon_url: string | null
+          override_name: string | null
+          override_url: string | null
           sort_order: number
           tool_id: string | null
           updated_at: string
@@ -173,6 +152,10 @@ export type Database = {
           custom_name?: string | null
           custom_url?: string | null
           id?: string
+          override_description?: string | null
+          override_icon_url?: string | null
+          override_name?: string | null
+          override_url?: string | null
           sort_order?: number
           tool_id?: string | null
           updated_at?: string
@@ -186,6 +169,10 @@ export type Database = {
           custom_name?: string | null
           custom_url?: string | null
           id?: string
+          override_description?: string | null
+          override_icon_url?: string | null
+          override_name?: string | null
+          override_url?: string | null
           sort_order?: number
           tool_id?: string | null
           updated_at?: string
@@ -346,9 +333,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {},
   },

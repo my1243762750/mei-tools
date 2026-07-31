@@ -19,6 +19,10 @@ export async function getPersonalMenu(
         custom_url,
         custom_description,
         custom_icon_url,
+        override_name,
+        override_url,
+        override_description,
+        override_icon_url,
         sort_order,
         tools (
           name,
@@ -41,14 +45,34 @@ export async function getPersonalMenu(
     name: category.name,
     isSystem: category.is_system,
     sortOrder: category.sort_order,
-    items: category.user_menu_items.map((item) => ({
-      id: item.id,
-      source: item.tool_id ? "catalog" : "custom",
-      name: item.tools?.name ?? item.custom_name!,
-      url: item.tools?.url ?? item.custom_url!,
-      description: item.tools?.description ?? item.custom_description ?? "",
-      iconUrl: item.tools?.icon_url ?? item.custom_icon_url,
-      sortOrder: item.sort_order,
-    })),
+    items: category.user_menu_items.map((item) => {
+      const isCatalog = Boolean(item.tool_id);
+
+      return {
+        id: item.id,
+        source: isCatalog ? "catalog" : "custom",
+        name: isCatalog
+          ? (item.override_name ?? item.tools?.name ?? "")
+          : item.custom_name!,
+        url: isCatalog
+          ? (item.override_url ?? item.tools?.url ?? "")
+          : item.custom_url!,
+        description: isCatalog
+          ? (item.override_description ?? item.tools?.description ?? "")
+          : (item.custom_description ?? ""),
+        iconUrl: isCatalog
+          ? (item.override_icon_url ?? item.tools?.icon_url ?? null)
+          : item.custom_icon_url,
+        isCustomized:
+          isCatalog &&
+          [
+            item.override_name,
+            item.override_url,
+            item.override_description,
+            item.override_icon_url,
+          ].some((field) => field !== null),
+        sortOrder: item.sort_order,
+      };
+    }),
   }));
 }

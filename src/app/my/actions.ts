@@ -174,7 +174,7 @@ export async function createCustomItem(
   return { ok: true };
 }
 
-export async function updateCustomItem(
+export async function updateMenuItem(
   _previousState: ActionResult,
   formData: FormData,
 ): Promise<ActionResult> {
@@ -190,6 +190,51 @@ export async function updateCustomItem(
   }
 
   const { supabase, userId } = await requireUser("/my");
+  const { data: item, error: itemError } = await supabase
+    .from("user_menu_items")
+    .select("tool_id, tools(name, url, description, icon_url)")
+    .eq("id", itemId)
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (itemError || !item) {
+    return failure();
+  }
+
+  const updatedAt = new Date().toISOString();
+  if (item.tool_id) {
+    if (!item.tools) {
+      return failure();
+    }
+
+    const iconUrl = input.iconUrl || null;
+    const { data, error } = await supabase
+      .from("user_menu_items")
+      .update({
+        user_category_id: categoryId,
+        override_name: input.name === item.tools.name ? null : input.name,
+        override_url: input.url === item.tools.url ? null : input.url,
+        override_description:
+          input.description === item.tools.description
+            ? null
+            : input.description,
+        override_icon_url:
+          iconUrl === item.tools.icon_url ? null : iconUrl,
+        updated_at: updatedAt,
+      })
+      .eq("id", itemId)
+      .eq("user_id", userId)
+      .select("id")
+      .maybeSingle();
+
+    if (error || !data) {
+      return failure();
+    }
+
+    revalidatePath("/my");
+    return { ok: true };
+  }
+
   const { data, error } = await supabase
     .from("user_menu_items")
     .update({
@@ -198,11 +243,45 @@ export async function updateCustomItem(
       custom_url: input.url,
       custom_description: input.description || null,
       custom_icon_url: input.iconUrl || null,
-      updated_at: new Date().toISOString(),
+      updated_at: updatedAt,
     })
     .eq("id", itemId)
     .eq("user_id", userId)
     .is("tool_id", null)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) {
+    return failure();
+  }
+
+  revalidatePath("/my");
+  return { ok: true };
+}
+
+export async function resetMenuItemOverrides(
+  _previousState: ActionResult,
+  formData: FormData,
+): Promise<ActionResult> {
+  const itemId = value(formData, "itemId");
+
+  if (!itemId) {
+    return failure("工具信息无效");
+  }
+
+  const { supabase, userId } = await requireUser("/my");
+  const { data, error } = await supabase
+    .from("user_menu_items")
+    .update({
+      override_name: null,
+      override_url: null,
+      override_description: null,
+      override_icon_url: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", itemId)
+    .eq("user_id", userId)
+    .not("tool_id", "is", null)
     .select("id")
     .maybeSingle();
 

@@ -33,7 +33,7 @@ export async function favoriteTool(
   });
 
   if (error?.code === "23505") {
-    return { ok: false, error: "该工具已收藏" };
+    return { ok: false, error: "该工具已加入菜单" };
   }
 
   if (error) {

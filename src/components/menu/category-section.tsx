@@ -7,7 +7,8 @@ import {
   moveCategory,
   moveMenuItem,
   renameCategory,
-  updateCustomItem,
+  resetMenuItemOverrides,
+  updateMenuItem,
 } from "@/app/my/actions";
 import type { ActionResult } from "@/types/actions";
 import type { PersonalCategory, PersonalMenuItem } from "@/types/menu";
@@ -55,7 +56,7 @@ function RenameCategoryForm({ category }: { category: PersonalCategory }) {
   );
 }
 
-function EditCustomItemForm({
+function EditMenuItemForm({
   allCategories,
   categoryId,
   item,
@@ -65,7 +66,7 @@ function EditCustomItemForm({
   item: PersonalMenuItem;
 }) {
   const [state, formAction, pending] = useActionState(
-    updateCustomItem,
+    updateMenuItem,
     initialState,
   );
 
@@ -206,7 +207,11 @@ export function CategorySection({
                 )}
               </div>
               <span className="shrink-0 rounded-full bg-[var(--mei-bg-elevated)] px-2 py-1 text-xs text-[var(--mei-text-tertiary)]">
-                {item.source === "catalog" ? "默认工具" : "自定义"}
+                {item.source === "catalog"
+                  ? item.isCustomized
+                    ? "默认工具 · 已修改"
+                    : "默认工具"
+                  : "自定义"}
               </span>
             </div>
 
@@ -236,15 +241,20 @@ export function CategorySection({
                 label="删除"
                 tone="danger"
               />
+              {item.source === "catalog" && item.isCustomized && (
+                <ActionButtonForm
+                  action={resetMenuItemOverrides}
+                  fields={{ itemId: item.id }}
+                  label="恢复默认"
+                />
+              )}
             </div>
 
-            {item.source === "custom" && (
-              <EditCustomItemForm
-                allCategories={allCategories}
-                categoryId={category.id}
-                item={item}
-              />
-            )}
+            <EditMenuItemForm
+              allCategories={allCategories}
+              categoryId={category.id}
+              item={item}
+            />
           </article>
         ))}
         {category.items.length === 0 && (
