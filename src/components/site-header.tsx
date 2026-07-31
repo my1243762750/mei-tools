@@ -28,7 +28,7 @@ export async function SiteHeader() {
           {authenticated ? (
             <>
               <Link
-                className="text-[var(--mei-text-secondary)] transition-colors hover:text-[var(--mei-primary)]"
+                className="rounded-lg bg-[var(--mei-primary-subtle)] px-3 py-1.5 font-medium text-[var(--mei-primary)] transition-colors hover:bg-[var(--mei-primary)] hover:text-[var(--mei-text-inverse)]"
                 href="/my"
               >
                 我的菜单

@@ -42,8 +42,8 @@ export function ActionButtonForm({
       <button
         className={
           tone === "danger"
-            ? "text-xs text-red-600 hover:text-red-800 disabled:opacity-50"
-            : "text-xs text-slate-500 hover:text-slate-950 disabled:opacity-50"
+            ? "text-xs text-[var(--mei-error-text)] hover:underline disabled:opacity-50"
+            : "text-xs text-[var(--mei-text-secondary)] hover:text-[var(--mei-primary)] disabled:opacity-50"
         }
         disabled={pending}
         type="submit"
@@ -51,7 +51,7 @@ export function ActionButtonForm({
         {pending ? "处理中…" : label}
       </button>
       {!state.ok && state.error && (
-        <p className="mt-1 text-xs text-red-700" role="alert">
+        <p className="mt-1 text-xs text-[var(--mei-error-text)]" role="alert">
           {state.error}
         </p>
       )}

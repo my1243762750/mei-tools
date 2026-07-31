@@ -43,22 +43,27 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
 
   return (
     <div>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         <form
           action={categoryAction}
-          className="rounded-2xl border border-slate-200 bg-white p-5"
+          className="rounded-xl border border-[var(--mei-border-default)] bg-[var(--mei-bg-elevated)] p-4 shadow-[var(--mei-shadow-sm)]"
         >
-          <h2 className="font-semibold text-slate-950">新增分类</h2>
-          <div className="mt-4 flex gap-2">
+          <h2 className="font-semibold text-[var(--mei-text-primary)]">
+            新增分类
+          </h2>
+          <p className="mt-1 text-sm text-[var(--mei-text-secondary)]">
+            按使用场景整理你的常用网站。
+          </p>
+          <div className="mt-3 flex gap-2">
             <input
-              className="min-w-0 flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm outline-none focus:border-slate-950"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] outline-none placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:ring-2 focus:ring-[var(--mei-primary-subtle)]"
               maxLength={50}
               name="name"
               placeholder="例如：每天使用"
               required
             />
             <button
-              className="rounded-xl bg-slate-950 px-4 py-3 text-sm font-medium text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--mei-primary)] px-4 py-2.5 text-sm font-medium text-[var(--mei-text-inverse)] hover:bg-[var(--mei-primary-hover)] disabled:opacity-50"
               disabled={categoryPending}
               type="submit"
             >
@@ -66,7 +71,7 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
             </button>
           </div>
           {!categoryState.ok && categoryState.error && (
-            <p className="mt-2 text-xs text-red-700" role="alert">
+            <p className="mt-2 text-xs text-[var(--mei-error-text)]" role="alert">
               {categoryState.error}
             </p>
           )}
@@ -74,19 +79,24 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
 
         <form
           action={toolAction}
-          className="rounded-2xl border border-slate-200 bg-white p-5"
+          className="rounded-xl border border-[var(--mei-border-default)] bg-[var(--mei-bg-elevated)] p-4 shadow-[var(--mei-shadow-sm)]"
         >
-          <h2 className="font-semibold text-slate-950">添加自定义工具</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <h2 className="font-semibold text-[var(--mei-text-primary)]">
+            添加网站
+          </h2>
+          <p className="mt-1 text-sm text-[var(--mei-text-secondary)]">
+            保存未收录到默认工具库的网站。
+          </p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             <input
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm"
+              className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
               maxLength={80}
               name="name"
               placeholder="工具名称"
               required
             />
             <input
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm"
+              className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
               maxLength={2048}
               name="url"
               placeholder="https://example.com"
@@ -94,20 +104,20 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
               type="url"
             />
             <input
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm"
+              className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
               maxLength={200}
               name="description"
               placeholder="简介（可选）"
             />
             <input
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm"
+              className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
               maxLength={2048}
               name="iconUrl"
               placeholder="图标网址（可选）"
               type="url"
             />
             <select
-              className="rounded-xl border border-slate-300 px-4 py-3 text-sm"
+              className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] focus:border-[var(--mei-primary)] focus:outline-none"
               name="categoryId"
               required
             >
@@ -118,7 +128,7 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
               ))}
             </select>
             <button
-              className="rounded-xl bg-slate-950 px-4 py-3 text-sm font-medium text-white disabled:opacity-50"
+              className="rounded-lg bg-[var(--mei-primary)] px-4 py-2.5 text-sm font-medium text-[var(--mei-text-inverse)] hover:bg-[var(--mei-primary-hover)] disabled:opacity-50"
               disabled={toolPending}
               type="submit"
             >
@@ -126,19 +136,19 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
             </button>
           </div>
           {!toolState.ok && toolState.error && (
-            <p className="mt-2 text-xs text-red-700" role="alert">
+            <p className="mt-2 text-xs text-[var(--mei-error-text)]" role="alert">
               {toolState.error}
             </p>
           )}
         </form>
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <label className="sr-only" htmlFor="personal-search">
           搜索个人工具
         </label>
         <input
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-slate-950 focus:ring-2 focus:ring-slate-200"
+          className="w-full rounded-xl border border-[var(--mei-border-strong)] bg-[var(--mei-bg-elevated)] px-4 py-2.5 text-[var(--mei-text-primary)] outline-none placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:ring-2 focus:ring-[var(--mei-primary-subtle)]"
           id="personal-search"
           onChange={(event) => setQuery(event.target.value)}
           placeholder="搜索个人工具"
@@ -147,7 +157,7 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
         />
       </div>
 
-      <div className="mt-8 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
         {categories.map((category) => (
           <CategorySection
             allCategories={initialCategories}
@@ -157,7 +167,7 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
         ))}
       </div>
       {normalizedQuery && categories.length === 0 && (
-        <p className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white py-12 text-center text-sm text-slate-500">
+        <p className="mt-6 rounded-xl border border-dashed border-[var(--mei-border-strong)] bg-[var(--mei-bg-elevated)] py-10 text-center text-sm text-[var(--mei-text-secondary)]">
           没有找到匹配的个人工具
         </p>
       )}
