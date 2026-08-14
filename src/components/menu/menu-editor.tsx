@@ -91,50 +91,19 @@ export function MenuEditor({ initialCategories }: MenuEditorProps) {
               添加网站
             </h2>
             <p className="mt-1 text-sm text-[var(--mei-text-secondary)]">
-              保存未收录到默认工具库的网站。
+              粘贴网址，自动识别名称、简介和图标。
             </p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <div className="mt-3 flex gap-2">
               <input
-                className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
-                maxLength={80}
-                name="name"
-                placeholder="工具名称"
-                required
-              />
-              <input
-                className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
+                className="min-w-0 flex-1 rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
                 maxLength={2048}
                 name="url"
-                placeholder="https://example.com"
+                placeholder="粘贴网站地址，例如 https://example.com"
                 required
                 type="url"
               />
-              <input
-                className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
-                maxLength={200}
-                name="description"
-                placeholder="简介（可选）"
-              />
-              <input
-                className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] placeholder:text-[var(--mei-text-tertiary)] focus:border-[var(--mei-primary)] focus:outline-none"
-                maxLength={2048}
-                name="iconUrl"
-                placeholder="图标网址（可选）"
-                type="url"
-              />
-              <select
-                className="rounded-lg border border-[var(--mei-border-strong)] bg-[var(--mei-bg-page)] px-3 py-2.5 text-sm text-[var(--mei-text-primary)] focus:border-[var(--mei-primary)] focus:outline-none"
-                name="categoryId"
-                required
-              >
-                {initialCategories.map((category) => (
-                  <option key={category.id} value={category.id}>
-                    {category.name}
-                  </option>
-                ))}
-              </select>
               <button
-                className="rounded-lg bg-[var(--mei-primary)] px-4 py-2.5 text-sm font-medium text-[var(--mei-text-inverse)] hover:bg-[var(--mei-primary-hover)] disabled:opacity-50"
+                className="shrink-0 rounded-lg bg-[var(--mei-primary)] px-5 py-2.5 text-sm font-medium text-[var(--mei-text-inverse)] hover:bg-[var(--mei-primary-hover)] disabled:opacity-50"
                 disabled={toolPending}
                 type="submit"
               >

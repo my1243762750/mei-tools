@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireUser } from "@/lib/auth";
+import { readSiteMetadata, UnsafeSiteUrlError } from "@/lib/site-metadata";
 import { isHttpUrl } from "@/lib/validation";
 import type { ActionResult } from "@/types/actions";
 
@@ -136,17 +137,31 @@ export async function createCustomItem(
   _previousState: ActionResult,
   formData: FormData,
 ): Promise<ActionResult> {
-  const categoryId = value(formData, "categoryId");
-  const input = validateCustomTool(formData);
-
-  if ("error" in input) {
-    return failure(input.error);
-  }
-  if (!categoryId) {
-    return failure("请选择分类");
+  const url = value(formData, "url");
+  if (url.length > 2048 || !isHttpUrl(url)) {
+    return failure("请输入有效的 HTTP 或 HTTPS 网址");
   }
 
   const { supabase, userId } = await requireUser("/my");
+  const { data: systemCategory, error: categoryError } = await supabase
+    .from("user_categories")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("is_system", true)
+    .single();
+  if (categoryError || !systemCategory) {
+    return failure();
+  }
+
+  let metadata;
+  try {
+    metadata = await readSiteMetadata(url);
+  } catch (error) {
+    if (error instanceof UnsafeSiteUrlError) return failure(error.message);
+    return failure("无法识别该网址");
+  }
+
+  const categoryId = systemCategory.id;
   const { data: lastItem } = await supabase
     .from("user_menu_items")
     .select("sort_order")
@@ -159,10 +174,10 @@ export async function createCustomItem(
   const { error } = await supabase.from("user_menu_items").insert({
     user_id: userId,
     user_category_id: categoryId,
-    custom_name: input.name,
-    custom_url: input.url,
-    custom_description: input.description || null,
-    custom_icon_url: input.iconUrl || null,
+    custom_name: metadata.name,
+    custom_url: url,
+    custom_description: metadata.description || null,
+    custom_icon_url: metadata.iconUrl,
     sort_order: (lastItem?.sort_order ?? 0) + 10,
   });
 

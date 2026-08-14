@@ -1,4 +1,5 @@
 import type { PersonalCategory } from "@/types/menu";
+import { ToolCardFrame } from "@/components/tool-card-frame";
 
 export function PersonalMenuView({
   categories,
@@ -35,37 +36,31 @@ export function PersonalMenuView({
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {category.items.map((item) => (
-              <a
-                className="group flex min-h-36 flex-col rounded-xl border border-[var(--mei-border-default)] bg-[var(--mei-bg-elevated)] p-4 shadow-[var(--mei-shadow-sm)] transition hover:-translate-y-0.5 hover:border-[var(--mei-primary)] hover:shadow-[var(--mei-shadow-md)]"
-                href={item.url}
-                key={item.id}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[var(--mei-primary)] text-lg font-semibold text-[var(--mei-text-inverse)]">
-                    {item.name.slice(0, 1).toUpperCase()}
+              <ToolCardFrame
+                actions={
+                  <a
+                    className="flex-1 rounded-xl bg-[var(--mei-primary)] px-4 py-2.5 text-center text-sm font-semibold text-[var(--mei-text-inverse)] transition-colors hover:bg-[var(--mei-primary-hover)]"
+                    href={item.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    打开工具
+                  </a>
+                }
+                badges={
+                  <span className="rounded-full bg-[var(--mei-primary-subtle)] px-2.5 py-1 text-xs text-[var(--mei-primary)]">
+                    {item.source === "catalog"
+                      ? item.isCustomized
+                        ? "默认工具 · 已个性化"
+                        : "默认工具"
+                      : "自定义网站"}
                   </span>
-                  <div className="min-w-0">
-                    <h3 className="truncate text-lg font-semibold text-[var(--mei-text-primary)] group-hover:text-[var(--mei-primary)]">
-                      {item.name}
-                    </h3>
-                    <p className="mt-1 text-xs text-[var(--mei-text-tertiary)]">
-                      {item.source === "catalog"
-                        ? item.isCustomized
-                          ? "默认工具 · 已个性化"
-                          : "默认工具"
-                        : "自定义网站"}
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-3 line-clamp-2 flex-1 text-sm leading-6 text-[var(--mei-text-secondary)]">
-                  {item.description || "点击打开网站"}
-                </p>
-                <span className="mt-3 text-sm font-medium text-[var(--mei-primary)]">
-                  打开网站 →
-                </span>
-              </a>
+                }
+                description={item.description || "点击打开网站"}
+                iconUrl={item.iconUrl}
+                key={item.id}
+                name={item.name}
+              />
             ))}
           </div>
         </section>
