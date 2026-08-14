@@ -26,7 +26,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       <Link className="mb-8 text-sm text-slate-600 hover:text-slate-950" href="/">
         ← 返回工具目录
       </Link>
-      <h1 className="text-3xl font-semibold tracking-tight">登录梅工具</h1>
+      <h1 className="text-3xl font-semibold tracking-tight">登录 Mei Tools</h1>
       <p className="mt-3 text-sm leading-6 text-slate-600">
         输入邮箱，我们会发送一个免密码登录链接。
       </p>

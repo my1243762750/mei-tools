@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: "梅工具",
-    template: "%s | 梅工具",
+    default: "Mei Tools",
+    template: "%s | Mei Tools",
   },
   description: "常用在线工具导航与个人工具菜单",
 };

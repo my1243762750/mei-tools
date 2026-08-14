@@ -22,7 +22,7 @@ export async function SiteHeader() {
             src="/brand/mei-tools-mark.svg"
             width={28}
           />
-          梅工具
+          Mei Tools
         </Link>
         <nav className="flex items-center gap-5 text-sm">
           {authenticated ? (
