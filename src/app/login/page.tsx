@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { safeNextPath } from "@/lib/auth";
 import { requestMagicLink } from "./actions";
+import { LoginSubmitButton } from "./login-submit-button";
 
 const errorMessages: Record<string, string> = {
   "invalid-email": "请输入有效的邮箱地址。",
@@ -57,12 +58,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               {error}
             </p>
           )}
-          <button
-            className="w-full rounded-xl bg-slate-950 px-4 py-3 text-sm font-medium text-white hover:bg-slate-800"
-            type="submit"
-          >
-            发送登录链接
-          </button>
+          <LoginSubmitButton />
         </form>
       )}
     </main>
