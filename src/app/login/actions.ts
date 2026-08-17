@@ -27,7 +27,22 @@ export async function requestMagicLink(formData: FormData) {
   });
 
   if (error) {
-    redirect(`/login?error=send-failed&next=${encodeURIComponent(next)}`);
+    console.error("Magic link request failed", {
+      code: error.code,
+      status: error.status,
+    });
+
+    const errorCode =
+      error.code === "email_address_not_authorized"
+        ? "email-not-authorized"
+        : error.code === "over_email_send_rate_limit" ||
+            error.code === "over_request_rate_limit"
+          ? "rate-limit"
+          : error.code === "email_address_invalid"
+            ? "invalid-email"
+            : "send-failed";
+
+    redirect(`/login?error=${errorCode}&next=${encodeURIComponent(next)}`);
   }
 
   redirect(`/login?sent=1&next=${encodeURIComponent(next)}`);

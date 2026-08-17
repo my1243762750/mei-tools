@@ -62,3 +62,4 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3100
 2. 执行 `npx supabase db push`，应用 `supabase/migrations/` 中的迁移。
 3. 将 GitHub 仓库导入 Vercel，并配置上述环境变量。
 4. 将 `NEXT_PUBLIC_SITE_URL` 设置为正式域名，并在 Supabase Auth 中添加对应回调地址。
+5. 在每个 Supabase 项目的 Auth 邮件设置中分别配置 Resend SMTP：主机 `smtp.resend.com`、端口 `465`、用户 `resend`、密码使用 Resend API Key；API Key 不写入仓库或 `NEXT_PUBLIC_*` 环境变量。

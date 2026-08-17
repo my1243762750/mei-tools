@@ -4,6 +4,8 @@ import { requestMagicLink } from "./actions";
 
 const errorMessages: Record<string, string> = {
   "invalid-email": "请输入有效的邮箱地址。",
+  "email-not-authorized": "当前邮件服务无法发送到该邮箱，请联系管理员。",
+  "rate-limit": "登录邮件发送过于频繁，请稍后再试。",
   "send-failed": "登录邮件发送失败，请稍后重试。",
   "callback-failed": "登录链接无效或已过期，请重新发送。",
 };
