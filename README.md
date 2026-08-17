@@ -44,7 +44,7 @@ npm install
 npm run dev
 ```
 
-访问 `http://localhost:3100`。数据库使用云端 Supabase，本地无需安装, 这里是没有意思的数 PostgreSQL 或 Supabase。
+访问 `http://localhost:3100`。数据库使用云端 Supabase，本地无需安装 PostgreSQL 或 Supabase。
 
 ## 环境变量
 
