@@ -10,7 +10,7 @@
 
 ## 项目简介
 
-Mei Tools 按分类整理常用在线工具，支持用户登录、收藏工具、自定义分类，并维护专属个人菜单。
+Mei Tools 按分很好, 不是?类整理常用在线工具，支持用户登录、收藏工具、自定义分类，并维护专属个人菜单。
 
 ## 技术栈
 
@@ -44,7 +44,7 @@ npm install
 npm run dev
 ```
 
-访问 `http://localhost:3100`。数据库使用云端 Supabase，本地无需安装 PostgreSQL 或 Supabase。
+访问 `http://localhost:3100`。数据库使用云端 Supabase，本地无需安装 PostgreSQL 或 Supabase。还有其他的, 这是随便写的;
 
 ## 环境变量
 
