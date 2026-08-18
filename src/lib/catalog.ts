@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { CatalogTool, CategoryWithTools } from "@/types/catalog";
+import type { PersonalCategory } from "@/types/menu";
 
 export async function getCatalog(): Promise<CategoryWithTools[]> {
   const supabase = await createClient();
@@ -36,6 +37,7 @@ export async function getCatalog(): Promise<CategoryWithTools[]> {
     name: category.name,
     slug: category.slug,
     description: category.description,
+    sortOrder: category.sort_order,
     tools: category.tools.map((tool) => ({
       id: tool.id,
       name: tool.name,
@@ -46,6 +48,33 @@ export async function getCatalog(): Promise<CategoryWithTools[]> {
       pricingType: tool.pricing_type as CatalogTool["pricingType"],
       requiresLogin: tool.requires_login,
       processingType: tool.processing_type as CatalogTool["processingType"],
+      sortOrder: tool.sort_order,
+    })),
+  }));
+}
+
+export function catalogToMenuCategories(
+  catalog: CategoryWithTools[],
+): PersonalCategory[] {
+  return catalog.map((category) => ({
+    id: category.id,
+    name: category.name,
+    isSystem: false,
+    isPinned: false,
+    showOnHome: true,
+    archivedAt: null,
+    source: "manual",
+    sortOrder: category.sortOrder,
+    items: category.tools.map((tool) => ({
+      id: tool.id,
+      catalogToolId: tool.id,
+      source: "catalog",
+      name: tool.name,
+      url: tool.url,
+      description: tool.description,
+      iconUrl: tool.iconUrl,
+      isCustomized: false,
+      sortOrder: tool.sortOrder,
     })),
   }));
 }

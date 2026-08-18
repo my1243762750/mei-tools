@@ -100,27 +100,42 @@ export type Database = {
       user_categories: {
         Row: {
           created_at: string
+          archived_at: string | null
+          external_id: string | null
           id: string
+          is_pinned: boolean
           is_system: boolean
           name: string
+          show_on_home: boolean
+          source_kind: string
           sort_order: number
           updated_at: string
           user_id: string
         }
         Insert: {
           created_at?: string
+          archived_at?: string | null
+          external_id?: string | null
           id?: string
+          is_pinned?: boolean
           is_system?: boolean
           name: string
+          show_on_home?: boolean
+          source_kind?: string
           sort_order?: number
           updated_at?: string
           user_id: string
         }
         Update: {
           created_at?: string
+          archived_at?: string | null
+          external_id?: string | null
           id?: string
+          is_pinned?: boolean
           is_system?: boolean
           name?: string
+          show_on_home?: boolean
+          source_kind?: string
           sort_order?: number
           updated_at?: string
           user_id?: string
@@ -134,12 +149,14 @@ export type Database = {
           custom_icon_url: string | null
           custom_name: string | null
           custom_url: string | null
+          external_id: string | null
           id: string
           override_description: string | null
           override_icon_url: string | null
           override_name: string | null
           override_url: string | null
           sort_order: number
+          source_kind: string
           tool_id: string | null
           updated_at: string
           user_category_id: string
@@ -151,12 +168,14 @@ export type Database = {
           custom_icon_url?: string | null
           custom_name?: string | null
           custom_url?: string | null
+          external_id?: string | null
           id?: string
           override_description?: string | null
           override_icon_url?: string | null
           override_name?: string | null
           override_url?: string | null
           sort_order?: number
+          source_kind?: string
           tool_id?: string | null
           updated_at?: string
           user_category_id: string
@@ -168,12 +187,14 @@ export type Database = {
           custom_icon_url?: string | null
           custom_name?: string | null
           custom_url?: string | null
+          external_id?: string | null
           id?: string
           override_description?: string | null
           override_icon_url?: string | null
           override_name?: string | null
           override_url?: string | null
           sort_order?: number
+          source_kind?: string
           tool_id?: string | null
           updated_at?: string
           user_category_id?: string
@@ -196,6 +217,27 @@ export type Database = {
           },
         ]
       }
+      user_roles: {
+        Row: {
+          created_at: string
+          role: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          role?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -203,6 +245,34 @@ export type Database = {
     Functions: {
       delete_user_category: {
         Args: { category_id: string }
+        Returns: undefined
+      }
+      place_user_menu_item: {
+        Args: {
+          item_id: string
+          ordered_item_ids: string[]
+          target_category_id: string
+        }
+        Returns: undefined
+      }
+      is_admin: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      place_catalog_tool: {
+        Args: {
+          ordered_tool_ids: string[]
+          target_category_id: string
+          tool_id: string
+        }
+        Returns: undefined
+      }
+      reorder_catalog_categories: {
+        Args: { category_ids: string[] }
+        Returns: undefined
+      }
+      reorder_user_categories: {
+        Args: { category_ids: string[] }
         Returns: undefined
       }
     }

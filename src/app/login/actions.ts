@@ -66,7 +66,7 @@ export async function verifyEmailOtp(
 ): Promise<VerifyOtpState> {
   const email = String(formData.get("email") ?? "").trim();
   const token = String(formData.get("token") ?? "").trim();
-  const next = safeNextPath(String(formData.get("next") ?? "/my"));
+  const next = safeNextPath(String(formData.get("next") ?? "/"));
 
   if (!/^[0-9]{6,10}$/.test(token)) {
     return { error: "请输入邮件中的验证码。" };

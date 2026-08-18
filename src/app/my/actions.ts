@@ -35,7 +35,10 @@ function validateCustomTool(formData: FormData) {
   if (description.length > 200) {
     return { error: "简介不能超过 200 个字符" } as const;
   }
-  if (iconUrl && (iconUrl.length > 2048 || !isHttpUrl(iconUrl))) {
+  if (
+    iconUrl &&
+    (iconUrl.length > 2048 || (!isHttpUrl(iconUrl) && !iconUrl.startsWith("/")))
+  ) {
     return { error: "请输入有效的图标网址" } as const;
   }
 
@@ -52,7 +55,7 @@ export async function createCategory(
     return failure("分类名称长度应为 1–50 个字符");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { data: lastCategory } = await supabase
     .from("user_categories")
     .select("sort_order")
@@ -74,7 +77,7 @@ export async function createCategory(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -89,7 +92,7 @@ export async function renameCategory(
     return failure("分类名称长度应为 1–50 个字符");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { data, error } = await supabase
     .from("user_categories")
     .update({ name, updated_at: new Date().toISOString() })
@@ -106,7 +109,7 @@ export async function renameCategory(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -120,7 +123,7 @@ export async function deleteCategory(
     return failure("分类信息无效");
   }
 
-  const { supabase } = await requireUser("/my");
+  const { supabase } = await requireUser("/");
   const { error } = await supabase.rpc("delete_user_category", {
     category_id: categoryId,
   });
@@ -129,7 +132,7 @@ export async function deleteCategory(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -138,17 +141,20 @@ export async function createCustomItem(
   formData: FormData,
 ): Promise<ActionResult> {
   const url = value(formData, "url");
+  const requestedCategoryId = value(formData, "categoryId");
   if (url.length > 2048 || !isHttpUrl(url)) {
     return failure("请输入有效的 HTTP 或 HTTPS 网址");
   }
 
-  const { supabase, userId } = await requireUser("/my");
-  const { data: systemCategory, error: categoryError } = await supabase
+  const { supabase, userId } = await requireUser("/");
+  const categoryQuery = supabase
     .from("user_categories")
     .select("id")
     .eq("user_id", userId)
-    .eq("is_system", true)
-    .single();
+    .is("archived_at", null);
+  const { data: systemCategory, error: categoryError } = requestedCategoryId
+    ? await categoryQuery.eq("id", requestedCategoryId).single()
+    : await categoryQuery.eq("is_system", true).single();
   if (categoryError || !systemCategory) {
     return failure();
   }
@@ -178,6 +184,7 @@ export async function createCustomItem(
     custom_url: url,
     custom_description: metadata.description || null,
     custom_icon_url: metadata.iconUrl,
+    source_kind: "manual",
     sort_order: (lastItem?.sort_order ?? 0) + 10,
   });
 
@@ -185,7 +192,249 @@ export async function createCustomItem(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function setWorkspacePinned(
+  workspaceId: string,
+  pinned: boolean,
+): Promise<ActionResult> {
+  const { supabase, userId } = await requireUser("/");
+  const { data, error } = await supabase
+    .from("user_categories")
+    .update({ is_pinned: pinned, updated_at: new Date().toISOString() })
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .is("archived_at", null)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function setWorkspaceHomeVisible(
+  workspaceId: string,
+  showOnHome: boolean,
+): Promise<ActionResult> {
+  const { supabase, userId } = await requireUser("/");
+  const { data, error } = await supabase
+    .from("user_categories")
+    .update({
+      show_on_home: showOnHome,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .is("archived_at", null)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function renameWorkspace(
+  workspaceId: string,
+  name: string,
+): Promise<ActionResult> {
+  const trimmedName = name.trim();
+  if (trimmedName.length < 1 || trimmedName.length > 50) {
+    return failure("工作区名称长度应为 1–50 个字符");
+  }
+  const { supabase, userId } = await requireUser("/");
+  const { data, error } = await supabase
+    .from("user_categories")
+    .update({ name: trimmedName, updated_at: new Date().toISOString() })
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .eq("is_system", false)
+    .select("id")
+    .maybeSingle();
+  if (error?.code === "23505") return failure("工作区名称已存在");
+  if (error || !data) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function removeWorkspace(
+  workspaceId: string,
+): Promise<ActionResult> {
+  const { supabase } = await requireUser("/");
+  const { error } = await supabase.rpc("delete_user_category", {
+    category_id: workspaceId,
+  });
+  if (error) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function archiveWorkspace(
+  workspaceId: string,
+): Promise<ActionResult> {
+  const { supabase, userId } = await requireUser("/");
+  const { data, error } = await supabase
+    .from("user_categories")
+    .update({
+      archived_at: new Date().toISOString(),
+      is_pinned: false,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .eq("is_system", false)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function restoreWorkspace(
+  workspaceId: string,
+): Promise<ActionResult> {
+  const { supabase, userId } = await requireUser("/");
+  const { data, error } = await supabase
+    .from("user_categories")
+    .update({
+      archived_at: null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .eq("is_system", false)
+    .not("archived_at", "is", null)
+    .select("id")
+    .maybeSingle();
+
+  if (error || !data) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function addCatalogItem(
+  workspaceId: string,
+  toolId: string,
+): Promise<ActionResult> {
+  const { supabase, userId } = await requireUser("/");
+  const { data: workspace } = await supabase
+    .from("user_categories")
+    .select("id")
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .is("archived_at", null)
+    .maybeSingle();
+  if (!workspace) return failure("工作区不存在");
+
+  const { data: lastItem } = await supabase
+    .from("user_menu_items")
+    .select("sort_order")
+    .eq("user_id", userId)
+    .eq("user_category_id", workspaceId)
+    .order("sort_order", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const { error } = await supabase.from("user_menu_items").insert({
+    user_id: userId,
+    user_category_id: workspaceId,
+    tool_id: toolId,
+    source_kind: "catalog",
+    sort_order: (lastItem?.sort_order ?? 0) + 10,
+  });
+  if (error?.code === "23505") return failure("该工具已在当前工作区");
+  if (error) return failure();
+
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function addCatalogItems(
+  workspaceId: string,
+  toolIds: string[],
+): Promise<ActionResult> {
+  const normalizedToolIds = [...new Set(toolIds.filter(Boolean))].slice(0, 100);
+  if (!normalizedToolIds.length) return failure("请先选择工具");
+
+  const { supabase, userId } = await requireUser("/");
+  const { data: workspace } = await supabase
+    .from("user_categories")
+    .select("id")
+    .eq("id", workspaceId)
+    .eq("user_id", userId)
+    .is("archived_at", null)
+    .maybeSingle();
+  if (!workspace) return failure("工作区不存在");
+
+  const [{ data: existingItems }, { data: lastItem }] = await Promise.all([
+    supabase
+      .from("user_menu_items")
+      .select("tool_id")
+      .eq("user_id", userId)
+      .eq("user_category_id", workspaceId)
+      .in("tool_id", normalizedToolIds),
+    supabase
+      .from("user_menu_items")
+      .select("sort_order")
+      .eq("user_id", userId)
+      .eq("user_category_id", workspaceId)
+      .order("sort_order", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  const existingIds = new Set(
+    (existingItems ?? []).flatMap((item) =>
+      item.tool_id ? [item.tool_id] : [],
+    ),
+  );
+  const newToolIds = normalizedToolIds.filter((id) => !existingIds.has(id));
+  if (!newToolIds.length) return { ok: true };
+
+  const baseSortOrder = lastItem?.sort_order ?? 0;
+  const { error } = await supabase.from("user_menu_items").insert(
+    newToolIds.map((toolId, index) => ({
+      user_id: userId,
+      user_category_id: workspaceId,
+      tool_id: toolId,
+      source_kind: "catalog",
+      sort_order: baseSortOrder + (index + 1) * 10,
+    })),
+  );
+  if (error) return failure();
+
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function reorderWorkspaces(
+  workspaceIds: string[],
+): Promise<ActionResult> {
+  const { supabase } = await requireUser("/");
+  const { error } = await supabase.rpc("reorder_user_categories", {
+    category_ids: workspaceIds,
+  });
+  if (error) return failure();
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function placeMenuItem(
+  itemId: string,
+  targetWorkspaceId: string,
+  orderedItemIds: string[],
+): Promise<ActionResult> {
+  const { supabase } = await requireUser("/");
+  const { error } = await supabase.rpc("place_user_menu_item", {
+    item_id: itemId,
+    target_category_id: targetWorkspaceId,
+    ordered_item_ids: orderedItemIds,
+  });
+  if (error) return failure();
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -204,7 +453,7 @@ export async function updateMenuItem(
     return failure("工具信息无效");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { data: item, error: itemError } = await supabase
     .from("user_menu_items")
     .select("tool_id, tools(name, url, description, icon_url)")
@@ -222,6 +471,9 @@ export async function updateMenuItem(
       return failure();
     }
 
+    if (input.iconUrl.startsWith("/") && input.iconUrl !== item.tools.icon_url) {
+      return failure("请输入有效的图标网址");
+    }
     const iconUrl = input.iconUrl || null;
     const { data, error } = await supabase
       .from("user_menu_items")
@@ -246,8 +498,12 @@ export async function updateMenuItem(
       return failure();
     }
 
-    revalidatePath("/my");
+    revalidatePath("/");
     return { ok: true };
+  }
+
+  if (input.iconUrl.startsWith("/")) {
+    return failure("请输入有效的图标网址");
   }
 
   const { data, error } = await supabase
@@ -270,7 +526,7 @@ export async function updateMenuItem(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -284,7 +540,7 @@ export async function resetMenuItemOverrides(
     return failure("工具信息无效");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { data, error } = await supabase
     .from("user_menu_items")
     .update({
@@ -304,7 +560,7 @@ export async function resetMenuItemOverrides(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -318,7 +574,7 @@ export async function deleteMenuItem(
     return failure("工具信息无效");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { error } = await supabase
     .from("user_menu_items")
     .delete()
@@ -329,7 +585,25 @@ export async function deleteMenuItem(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
+  return { ok: true };
+}
+
+export async function deleteMenuItems(
+  itemIds: string[],
+): Promise<ActionResult> {
+  const normalizedItemIds = [...new Set(itemIds.filter(Boolean))].slice(0, 100);
+  if (!normalizedItemIds.length) return failure("请先选择快捷入口");
+
+  const { supabase, userId } = await requireUser("/");
+  const { error } = await supabase
+    .from("user_menu_items")
+    .delete()
+    .eq("user_id", userId)
+    .in("id", normalizedItemIds);
+
+  if (error) return failure();
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -344,7 +618,7 @@ export async function moveCategory(
     return failure("排序信息无效");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { data: categories, error } = await supabase
     .from("user_categories")
     .select("id, sort_order")
@@ -382,7 +656,7 @@ export async function moveCategory(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }
 
@@ -398,7 +672,7 @@ export async function moveMenuItem(
     return failure("排序信息无效");
   }
 
-  const { supabase, userId } = await requireUser("/my");
+  const { supabase, userId } = await requireUser("/");
   const { data: items, error } = await supabase
     .from("user_menu_items")
     .select("id, sort_order")
@@ -436,6 +710,6 @@ export async function moveMenuItem(
     return failure();
   }
 
-  revalidatePath("/my");
+  revalidatePath("/");
   return { ok: true };
 }

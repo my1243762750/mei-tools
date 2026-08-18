@@ -1,6 +1,7 @@
 export type PersonalMenuItem = {
   id: string;
-  source: "catalog" | "custom";
+  catalogToolId: string | null;
+  source: "catalog" | "manual" | "browser_bookmark";
   name: string;
   url: string;
   description: string;
@@ -13,6 +14,10 @@ export type PersonalCategory = {
   id: string;
   name: string;
   isSystem: boolean;
+  isPinned: boolean;
+  showOnHome: boolean;
+  archivedAt: string | null;
+  source: "manual" | "browser_bookmark";
   sortOrder: number;
   items: PersonalMenuItem[];
 };

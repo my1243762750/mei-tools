@@ -20,7 +20,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className="h-full antialiased">
+    <html
+      className="h-full antialiased"
+      lang="zh-CN"
+      suppressHydrationWarning
+    >
       <body className="flex min-h-full flex-col">
         <SiteHeader />
         {children}

@@ -6,7 +6,17 @@ import { signOut } from "@/app/login/actions";
 export async function SiteHeader() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  const authenticated = Boolean(data?.claims?.sub);
+  const userId = data?.claims?.sub;
+  const email = data?.claims?.email ? String(data.claims.email) : "";
+  const { data: roleData } = userId
+    ? await supabase
+        .from("user_roles")
+        .select("role")
+        .eq("user_id", userId)
+        .maybeSingle()
+    : { data: null };
+  const authenticated = Boolean(userId);
+  const admin = roleData?.role === "admin";
 
   return (
     <header className="border-b border-[var(--mei-border-default)] bg-[var(--mei-bg-page)]">
@@ -27,12 +37,20 @@ export async function SiteHeader() {
         <nav className="flex items-center gap-5 text-sm">
           {authenticated ? (
             <>
-              <Link
-                className="rounded-lg bg-[var(--mei-primary-subtle)] px-3 py-1.5 font-medium text-[var(--mei-primary)] transition-colors hover:bg-[var(--mei-primary)] hover:text-[var(--mei-text-inverse)]"
-                href="/my"
+              <span
+                className="max-w-52 truncate text-[var(--mei-text-secondary)]"
+                title={email}
               >
-                我的菜单
-              </Link>
+                {email}
+              </span>
+              {admin && (
+                <Link
+                  className="text-[var(--mei-text-secondary)] transition-colors hover:text-[var(--mei-primary)]"
+                  href="/admin/tools"
+                >
+                  系统工具管理
+                </Link>
+              )}
               <form action={signOut}>
                 <button
                   className="text-[var(--mei-text-secondary)] transition-colors hover:text-[var(--mei-primary)]"

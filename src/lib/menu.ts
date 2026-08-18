@@ -11,9 +11,14 @@ export async function getPersonalMenu(
       id,
       name,
       is_system,
+      is_pinned,
+      show_on_home,
+      archived_at,
+      source_kind,
       sort_order,
       user_menu_items (
         id,
+        source_kind,
         tool_id,
         custom_name,
         custom_url,
@@ -44,13 +49,20 @@ export async function getPersonalMenu(
     id: category.id,
     name: category.name,
     isSystem: category.is_system,
+    isPinned: category.is_pinned,
+    showOnHome: category.show_on_home,
+    archivedAt: category.archived_at,
+    source: category.source_kind as PersonalCategory["source"],
     sortOrder: category.sort_order,
     items: category.user_menu_items.map((item) => {
       const isCatalog = Boolean(item.tool_id);
 
       return {
         id: item.id,
-        source: isCatalog ? "catalog" : "custom",
+        catalogToolId: item.tool_id,
+        source: isCatalog
+          ? "catalog"
+          : (item.source_kind as PersonalCategory["items"][number]["source"]),
         name: isCatalog
           ? (item.override_name ?? item.tools?.name ?? "")
           : item.custom_name!,

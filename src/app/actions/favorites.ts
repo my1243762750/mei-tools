@@ -30,6 +30,7 @@ export async function favoriteTool(
     user_id: userId,
     user_category_id: category.id,
     tool_id: toolId,
+    source_kind: "catalog",
   });
 
   if (error?.code === "23505") {
@@ -41,6 +42,5 @@ export async function favoriteTool(
   }
 
   revalidatePath("/");
-  revalidatePath("/my");
   return { ok: true };
 }

@@ -8,6 +8,7 @@ export type CatalogTool = {
   pricingType: "free" | "freemium" | "paid";
   requiresLogin: boolean;
   processingType: "local" | "server" | "unknown";
+  sortOrder: number;
 };
 
 export type CategoryWithTools = {
@@ -15,5 +16,6 @@ export type CategoryWithTools = {
   name: string;
   slug: string;
   description: string;
+  sortOrder: number;
   tools: CatalogTool[];
 };
